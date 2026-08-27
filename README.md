@@ -1,63 +1,55 @@
-# 💸 Expense Tracker
+# Expense Tracker
 
-A web-based expense tracking app built with Python and Flask — log your spending, categorize it, and visualize trends with auto-generated charts.
+A small Flask app for logging what you spend, categorizing it, and seeing where it goes.
+Log an expense with a date, category, and amount, and it lands in a running table alongside
+two charts — spend per category as bars, spend per month as a line — regenerated from the
+data on every load.
 
-![Python](https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-Web_Framework-black?logo=flask&logoColor=white)
-![Pandas](https://img.shields.io/badge/Pandas-Data_Analysis-150458?logo=pandas&logoColor=white)
-![Matplotlib](https://img.shields.io/badge/Matplotlib-Charts-11557C?logo=python&logoColor=white)
+## Running it
 
----
-
-## ✨ Features
-
-- **Add Expenses** — Log entries with a date, category, and amount
-- **Expense Table** — View all recorded expenses in a sortable, paginated table
-- **Delete Entries** — Remove any expense by ID
-- **Spending by Category** — Bar chart showing total spend per category
-- **Spending Over Time** — Line chart tracking monthly expense trends
-- **CSV Persistence** — All data is stored locally in a CSV file — no database setup required
-
----
-
-## 🛠️ Tech Stack
-
-| Technology | Purpose |
-|---|---|
-| Python 3 | Language |
-| Flask | Web server + routing |
-| pandas | Data storage and manipulation |
-| matplotlib | Chart generation |
-| HTML (inline templates) | Frontend UI |
-| CSV | Lightweight file-based storage |
-
----
-
-## 🚀 Setup & Running
-
-### Prerequisites
-- Python 3.8+
-- pip
-
-### Installation
+You'll need Python 3.8+.
 
 ```bash
 git clone https://github.com/ThaiBenjamin/expense-tracker.git
 cd expense-tracker
-
 pip install flask pandas matplotlib
-
 python app.py
 ```
 
-Open **http://localhost:5000** in your browser.
+Open http://localhost:5000.
 
-> Expenses are saved to `expenses.csv` in the project directory and persist between sessions.
+Expenses are written to `expenses.csv` in the project directory and persist between
+sessions.
 
----
+## What it does
 
-## 🧠 What I Built and Why
+Add entries with a date, category, and amount. View everything in a table, delete any row
+by ID, and see two charts rebuilt from the current data: total spend per category, and
+spend per month over time.
 
-I built this project to practice building a complete full-stack Python web app without any frameworks beyond Flask. Instead of using a traditional database, I used a CSV file with pandas to manage the data — which forced me to think carefully about data integrity, type coercion, and ID management.
+## How it's put together
 
-The chart generation was the most interesting part: matplotlib normally renders to a screen window, so I had to configure it for a headless server (`matplotlib.use("Agg")`) and encode charts as base64 strings to embed them directly in HTML responses. It was a good exercise in understanding how data flows through a Flask request lifecycle from storage to rendered UI.
+| Piece | Doing what |
+|---|---|
+| Flask | Routing and rendering |
+| pandas | Grouping the data behind both charts |
+| matplotlib | Drawing them |
+| CSV | Storage |
+| Inline HTML templates | The UI |
+
+Storage is a plain CSV file rather than a database, which is the deliberate trade here. The
+whole app runs from a clone and a `pip install` with nothing to provision, and the data
+stays readable in any spreadsheet. The cost is that there's no schema enforcing anything, so
+type coercion and ID management are on me.
+
+## What I took from it
+
+I wanted to build a complete web app in Python without reaching for anything beyond Flask.
+Using a CSV with pandas instead of a real database forced me to think about data integrity
+and ID assignment in a way an ORM would have handled quietly.
+
+The charts were the most interesting part. Matplotlib normally renders to a screen window,
+so getting it working meant configuring it for a headless server with `matplotlib.use("Agg")`
+and encoding each chart as a base64 string to embed directly in the HTML response. Working
+that out was a good way to understand how data actually flows through a Flask request, from
+storage to rendered page.
